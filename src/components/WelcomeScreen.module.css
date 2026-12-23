@@ -1,0 +1,130 @@
+.scene {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  color: #fff8e7;
+  background:
+    radial-gradient(ellipse 70% 30% at 15% 100%, #14463c 98%, transparent),
+    radial-gradient(ellipse 80% 24% at 90% 100%, #0e332e 98%, transparent),
+    linear-gradient(#241a52, #6b3f7d 60%, #e88a5a);
+}
+
+.scene button,
+.scene a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 2px solid #fff8e7;
+  border-radius: 2rem;
+  background: #241a52;
+  color: #fff8e7;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.scene button:focus-visible,
+.scene a:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+
+.toggles,
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.intro {
+  position: relative;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+}
+
+.scene .start {
+  min-width: 12rem;
+  min-height: 4.5rem;
+  justify-content: center;
+  border: 0;
+  background: #ffd166;
+  color: #241a52;
+  font-size: 1.75rem;
+  font-weight: 700;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.drop {
+  position: relative;
+  margin-top: auto;
+  animation: drop 1.4s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  transform-origin: top center;
+}
+
+/* The silk thread. */
+.drop::before {
+  content: "";
+  position: absolute;
+  bottom: 70%;
+  left: 50%;
+  height: 100vh;
+  border-left: 2px solid #fff8e7;
+}
+
+.ananse {
+  position: relative;
+  display: block;
+  width: min(60vw, 16rem);
+}
+
+.caption {
+  position: relative;
+  max-width: 24ch;
+  margin: 0 0 auto;
+  font-size: 1.5rem;
+}
+
+.fireflies span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe28a;
+  box-shadow: 0 0 10px 3px #ffd166;
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.06); }
+}
+
+@keyframes drop {
+  from { transform: translateY(-100vh) rotate(8deg); }
+}
+
+@keyframes glow {
+  50% { opacity: 0.2; transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * {
+    animation: none !important;
+  }
+}

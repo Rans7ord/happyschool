@@ -15,3 +15,16 @@ body {
 main {
   padding: 1.5rem;
 }
+.world-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.world-card {
+  padding: 1rem;
+  border: 2px solid var(--color-text);
+  border-radius: 0.5rem;
+}

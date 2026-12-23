@@ -1,0 +1,17 @@
+/* Placeholder tokens: replace when the visual style is approved. */
+:root {
+  --color-background: #ffffff;
+  --color-text: #1f2933;
+  --font-body: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+main {
+  padding: 1.5rem;
+}

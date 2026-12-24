@@ -1,0 +1,23 @@
+.game {
+  text-align: center;
+}
+
+.objects {
+  max-width: 20rem;
+  margin: 1.5rem auto;
+  font-size: 3.5rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.choices button {
+  min-width: 4.5rem;
+  min-height: 4.5rem;
+  font-size: 2rem;
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StarCount } from "@/components/StarCount";
 import { WorldCard } from "@/components/WorldCard";
 import { worlds } from "@/data/worlds";
 
@@ -10,6 +11,7 @@ export default function WorldsPage() {
     <main>
       <Link href="/">Back home</Link>
       <h1>Worlds</h1>
+      <StarCount />
       <ul className="world-list">
         {worlds.map((world) => (
           <WorldCard key={world.id} world={world} />

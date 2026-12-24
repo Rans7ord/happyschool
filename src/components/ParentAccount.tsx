@@ -2,6 +2,7 @@
 
 import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
+import { clearPlayingChild } from "@/lib/progress";
 import { getSupabase } from "@/lib/supabase";
 import { ChildSetup } from "./ChildSetup";
 
@@ -66,6 +67,7 @@ export function ParentAccount() {
   }
 
   async function signOut() {
+    clearPlayingChild();
     const { error } = await getSupabase().auth.signOut();
     setMessage(error ? error.message : "");
     setProfile("Checking your profile…");

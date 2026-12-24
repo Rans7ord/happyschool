@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { setPlayingChild } from "@/lib/progress";
 import { Ananse } from "./Ananse";
 
 export function Handover() {
@@ -14,7 +15,7 @@ export function Handover() {
       <Ananse className="handover-art" />
       <p>“Your turn, little explorer!”</p>
       {childId ? (
-        <Link className="big-button" href={`/companion?child=${childId}`}>
+        <Link className="big-button" href={`/companion?child=${childId}`} onClick={() => setPlayingChild(childId)}>
           I’m the explorer
         </Link>
       ) : (

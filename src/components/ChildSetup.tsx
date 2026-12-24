@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 
@@ -77,7 +78,8 @@ export function ChildSetup() {
       <ul>
         {data.children.map((child) => (
           <li key={child.id}>
-            {child.nickname} ({child.class_level.toUpperCase()})
+            {child.nickname} ({child.class_level.toUpperCase()}){" "}
+            <Link href={`/companion?child=${child.id}`}>Choose a companion</Link>
           </li>
         ))}
       </ul>

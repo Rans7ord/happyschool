@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { worlds } from "@/data/worlds";
 import { Ananse } from "./Ananse";
@@ -36,7 +37,9 @@ export function WelcomeScreen() {
   const [sound, setSound] = useState(true);
   const [captions, setCaptions] = useState(true);
 
-  const [path, setPath] = useState<"adult" | "preview" | null>(null);
+  const [path, setPath] = useState<"preview" | null>(null);
+
+  const router = useRouter();
 
   // Stop the voice if the child leaves the page.
   useEffect(() => stopSpeaking, []);
@@ -48,7 +51,7 @@ export function WelcomeScreen() {
 
   function chooseAdult() {
     stopSpeaking();
-    setPath("adult");
+    router.push("/parent");
   }
 
   function choosePreview() {
@@ -68,19 +71,6 @@ export function WelcomeScreen() {
   }
 
   const line = path === "preview" ? PREVIEW_LINE : scene === null ? "" : LINES[scene];
-
-  // A separate, calmer look so adult screens are never mistaken for child screens.
-  if (path === "adult") {
-    return (
-      <main className={styles.adult}>
-        <h1>For the grown-up</h1>
-        <p>Account setup and consent are not built yet. Nothing has been saved.</p>
-        <button type="button" onClick={() => setPath(null)}>
-          Back
-        </button>
-      </main>
-    );
-  }
 
   return (
     <main className={styles.scene}>

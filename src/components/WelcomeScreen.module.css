@@ -111,6 +111,19 @@
   animation: glow 3s ease-in-out infinite;
 }
 
+.bird {
+  position: absolute;
+  top: 18%;
+  left: -3rem;
+  font-size: 2rem;
+  scale: -1 1;
+  animation: fly 7s linear both;
+}
+
+@keyframes fly {
+  to { translate: calc(100vw + 6rem); }
+}
+
 @keyframes pulse {
   50% { transform: scale(1.06); }
 }
@@ -126,5 +139,9 @@
 @media (prefers-reduced-motion: reduce) {
   .scene * {
     animation: none !important;
+  }
+
+  .bird {
+    display: none;
   }
 }

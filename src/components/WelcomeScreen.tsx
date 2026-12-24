@@ -5,13 +5,17 @@ import { useEffect, useState } from "react";
 import { Ananse } from "./Ananse";
 import styles from "./WelcomeScreen.module.css";
 
-const LINE = "Ei! Hello there, little explorer! I've been waiting for you!";
+// One entry per story scene: SC-02, then SC-03.
+const LINES = [
+  "Ei! Hello there, little explorer! I've been waiting for you!",
+  "My name is Ananse. I love stories, puzzles, adventures and discovering amazing things. And I think you and I are going to have a wonderful adventure together!",
+];
 
 // Temporary narration using the browser's voice, until a voice is recorded.
-function speak() {
+function speak(line: string) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(new SpeechSynthesisUtterance(LINE));
+  window.speechSynthesis.speak(new SpeechSynthesisUtterance(line));
 }
 
 function stopSpeaking() {
@@ -19,16 +23,17 @@ function stopSpeaking() {
 }
 
 export function WelcomeScreen() {
-  const [started, setStarted] = useState(false);
+  // null means the Start screen is showing.
+  const [scene, setScene] = useState<number | null>(null);
   const [sound, setSound] = useState(true);
   const [captions, setCaptions] = useState(true);
 
   // Stop the voice if the child leaves the page.
   useEffect(() => stopSpeaking, []);
 
-  function start() {
-    setStarted(true);
-    if (sound) speak();
+  function show(next: number) {
+    setScene(next);
+    if (sound) speak(LINES[next]);
   }
 
   function toggleSound() {
@@ -53,16 +58,26 @@ export function WelcomeScreen() {
         </button>
       </div>
 
-      {started ? (
+      {scene !== null ? (
         <>
           <div className={styles.drop}>
             <Ananse className={styles.ananse} />
           </div>
-          {captions && <p className={styles.caption}>{LINE}</p>}
+          {scene === 1 && <span className={styles.bird} aria-hidden="true">🐦</span>}
+          {captions && (
+            <p className={styles.caption} aria-live="polite">
+              {LINES[scene]}
+            </p>
+          )}
           <div className={styles.actions}>
             {sound && (
-              <button type="button" onClick={speak}>
+              <button type="button" onClick={() => speak(LINES[scene])}>
                 Hear it again
+              </button>
+            )}
+            {scene < LINES.length - 1 && (
+              <button type="button" onClick={() => show(scene + 1)}>
+                Next
               </button>
             )}
             <Link href="/worlds">Skip to the worlds</Link>
@@ -71,7 +86,7 @@ export function WelcomeScreen() {
       ) : (
         <div className={styles.intro}>
           <h1>HappySchool</h1>
-          <button type="button" className={styles.start} onClick={start}>
+          <button type="button" className={styles.start} onClick={() => show(0)}>
             Start
           </button>
         </div>

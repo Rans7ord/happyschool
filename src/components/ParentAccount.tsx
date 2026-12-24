@@ -1,6 +1,7 @@
 "use client";
 
 import type { Session } from "@supabase/supabase-js";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { clearPlayingChild } from "@/lib/progress";
 import { getSupabase } from "@/lib/supabase";
@@ -79,6 +80,9 @@ export function ParentAccount() {
         <h1>For parents</h1>
         <p>Signed in as {session.user.email}</p>
         <p role="status">{profile}</p>
+        <p>
+          <Link href="/parent/progress">See progress</Link>
+        </p>
         {profile === "Parent profile is ready." && <ChildSetup key={userId} />}
         <button type="button" onClick={signOut}>
           Sign out

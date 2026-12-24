@@ -73,7 +73,7 @@ export function ParentAccount() {
 
   if (session) {
     return (
-      <main>
+      <main className="adult">
         <h1>For parents</h1>
         <p>Signed in as {session.user.email}</p>
         <p role="status">{profile}</p>
@@ -87,7 +87,7 @@ export function ParentAccount() {
   }
 
   return (
-    <main>
+    <main className="adult">
       <h1>For parents</h1>
       <p>Testing only. Use your own details.</p>
       <form onSubmit={submit}>

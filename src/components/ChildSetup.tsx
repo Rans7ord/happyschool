@@ -79,7 +79,7 @@ export function ChildSetup() {
         {data.children.map((child) => (
           <li key={child.id}>
             {child.nickname} ({child.class_level.toUpperCase()}){" "}
-            <Link href={`/companion?child=${child.id}`}>Choose a companion</Link>
+            <Link href={`/handover?child=${child.id}`}>Pass to {child.nickname}</Link>
           </li>
         ))}
       </ul>

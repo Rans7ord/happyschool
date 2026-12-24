@@ -85,7 +85,7 @@ export function CompanionPicker() {
           <Link href={`/creator?child=${childId}`}>Make it yours</Link>
         </p>
       )}
-      <Link href="/parent">Back to the parent page</Link>
+      <Link href="/worlds">See the worlds</Link>
     </main>
   );
 }

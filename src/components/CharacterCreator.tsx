@@ -105,7 +105,7 @@ export function CharacterCreator() {
         </>
       )}
       <p role="status">{message}</p>
-      <Link href="/parent">Back to the parent page</Link>
+      <Link href="/worlds">See the worlds</Link>
     </main>
   );
 }

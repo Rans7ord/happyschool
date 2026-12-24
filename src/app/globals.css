@@ -119,3 +119,36 @@ button:disabled {
 .world-card:nth-child(5) {
   background: #cbb8f0;
 }
+
+/* SC-09: Ananse waves and the new companion hops. */
+.meet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.meet-ananse {
+  width: 180px;
+  height: 180px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meet-ananse {
+    animation: meet-wave 1.2s ease-in-out 3;
+  }
+
+  .meet-friend {
+    animation: meet-hop 0.8s ease-in-out 4;
+  }
+}
+
+@keyframes meet-wave {
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+@keyframes meet-hop {
+  50% { transform: translateY(-18px); }
+}

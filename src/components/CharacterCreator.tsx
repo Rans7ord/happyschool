@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 import { CompanionArt, OPTIONS, type Look } from "./CompanionArt";
@@ -14,6 +14,7 @@ const PARTS = Object.keys(OPTIONS) as Part[];
 
 export function CharacterCreator() {
   const childId = useSearchParams().get("child");
+  const router = useRouter();
   const [species, setSpecies] = useState("");
   const [look, setLook] = useState<Look>(DEFAULT);
   const [message, setMessage] = useState("Loading…");
@@ -65,7 +66,8 @@ export function CharacterCreator() {
       problem = stage.error?.message;
     }
 
-    setMessage(problem ?? "Saved!");
+    if (!problem) return router.push(`/meet?child=${childId}`);
+    setMessage(problem);
     setBusy(false);
   }
 

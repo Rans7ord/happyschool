@@ -2,14 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { worlds } from "@/data/worlds";
 import { Ananse } from "./Ananse";
 import styles from "./WelcomeScreen.module.css";
 
-// One entry per story scene: SC-02, then SC-03.
+// One entry per story scene: SC-02, SC-03, then SC-04.
 const LINES = [
   "Ei! Hello there, little explorer! I've been waiting for you!",
   "My name is Ananse. I love stories, puzzles, adventures and discovering amazing things. And I think you and I are going to have a wonderful adventure together!",
+  "There are so many things to discover here. Numbers, stories, words, feelings and puzzles! But first, I need to ask you something.",
 ];
+
+const REVEAL = 2; // index of SC-04
 
 // Temporary narration using the browser's voice, until a voice is recorded.
 function speak(line: string) {
@@ -64,6 +68,16 @@ export function WelcomeScreen() {
             <Ananse className={styles.ananse} />
           </div>
           {scene === 1 && <span className={styles.bird} aria-hidden="true">🐦</span>}
+          {scene === REVEAL && (
+            <ul className={styles.worlds}>
+              {worlds.map((world, i) => (
+                <li key={world.id} style={{ animationDelay: `${i * 0.5}s` }}>
+                  {world.name}
+                  <small>Later</small>
+                </li>
+              ))}
+            </ul>
+          )}
           {captions && (
             <p className={styles.caption} aria-live="polite">
               {LINES[scene]}

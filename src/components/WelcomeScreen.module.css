@@ -124,6 +124,31 @@
   to { translate: calc(100vw + 6rem); }
 }
 
+.worlds {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 1rem;
+  list-style: none;
+}
+
+.worlds li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  border: 2px solid #ffd166;
+  border-radius: 1rem;
+  background: #241a52;
+  animation: appear 0.8s ease-out both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
 @keyframes pulse {
   50% { transform: scale(1.06); }
 }

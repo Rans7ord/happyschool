@@ -25,7 +25,9 @@ begin
 
   insert into consent_records (parent_id, policy_version) values (a_parent, 'test');
   insert into children (parent_id, nickname, class_level) values (a_parent, 'Test', 'kg1') returning id into a_child;
-  insert into child_onboarding (child_id) values (a_child);
+  if not exists (select 1 from child_onboarding where child_id = a_child) then
+    raise exception 'FAIL: no onboarding row created';
+  end if;
 
   -- Parent B
   perform set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', true);

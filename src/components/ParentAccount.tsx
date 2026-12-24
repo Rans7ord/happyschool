@@ -3,6 +3,7 @@
 import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
+import { ChildSetup } from "./ChildSetup";
 
 export function ParentAccount() {
   const [session, setSession] = useState<Session | null>(null);
@@ -76,6 +77,7 @@ export function ParentAccount() {
         <h1>For parents</h1>
         <p>Signed in as {session.user.email}</p>
         <p role="status">{profile}</p>
+        {profile === "Parent profile is ready." && <ChildSetup key={userId} />}
         <button type="button" onClick={signOut}>
           Sign out
         </button>

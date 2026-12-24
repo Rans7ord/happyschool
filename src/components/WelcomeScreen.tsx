@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { worlds } from "@/data/worlds";
 import { Ananse } from "./Ananse";
 import styles from "./WelcomeScreen.module.css";
+import { clearPlayingChild } from "@/lib/progress";
 
 // One entry per story scene: SC-02 to SC-05.
 const LINES = [
@@ -55,6 +56,7 @@ export function WelcomeScreen() {
   }
 
   function choosePreview() {
+    clearPlayingChild();
     setPath("preview");
     if (sound) speak(PREVIEW_LINE);
   }

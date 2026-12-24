@@ -80,6 +80,11 @@ export function CompanionPicker() {
         </button>
       </p>
       <p role="status">{saved ? "Your companion is saved." : message}</p>
+      {saved && (
+        <p>
+          <Link href={`/creator?child=${childId}`}>Make it yours</Link>
+        </p>
+      )}
       <Link href="/parent">Back to the parent page</Link>
     </main>
   );

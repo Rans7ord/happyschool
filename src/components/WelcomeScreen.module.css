@@ -170,3 +170,14 @@
     display: none;
   }
 }
+
+.adult {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.adult button {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  font: inherit;
+}

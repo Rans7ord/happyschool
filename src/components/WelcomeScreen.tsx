@@ -6,14 +6,18 @@ import { worlds } from "@/data/worlds";
 import { Ananse } from "./Ananse";
 import styles from "./WelcomeScreen.module.css";
 
-// One entry per story scene: SC-02, SC-03, then SC-04.
+// One entry per story scene: SC-02 to SC-05.
 const LINES = [
   "Ei! Hello there, little explorer! I've been waiting for you!",
   "My name is Ananse. I love stories, puzzles, adventures and discovering amazing things. And I think you and I are going to have a wonderful adventure together!",
   "There are so many things to discover here. Numbers, stories, words, feelings and puzzles! But first, I need to ask you something.",
+  "Before we begin — is a grown-up helping you today?",
 ];
 
+const PREVIEW_LINE = "That's okay! You can look around, but we'll need a grown-up to help set up your adventure properly.";
+
 const REVEAL = 2; // index of SC-04
+const GUARDIAN = 3; // index of SC-05
 
 // Temporary narration using the browser's voice, until a voice is recorded.
 function speak(line: string) {
@@ -32,6 +36,8 @@ export function WelcomeScreen() {
   const [sound, setSound] = useState(true);
   const [captions, setCaptions] = useState(true);
 
+  const [path, setPath] = useState<"adult" | "preview" | null>(null);
+
   // Stop the voice if the child leaves the page.
   useEffect(() => stopSpeaking, []);
 
@@ -40,9 +46,40 @@ export function WelcomeScreen() {
     if (sound) speak(LINES[next]);
   }
 
+  function chooseAdult() {
+    stopSpeaking();
+    setPath("adult");
+  }
+
+  function choosePreview() {
+    setPath("preview");
+    if (sound) speak(PREVIEW_LINE);
+  }
+
+  function leavePreview() {
+    stopSpeaking();
+    setPath(null);
+    setScene(null);
+  }
+
   function toggleSound() {
     if (sound) stopSpeaking();
     setSound(!sound);
+  }
+
+  const line = path === "preview" ? PREVIEW_LINE : scene === null ? "" : LINES[scene];
+
+  // A separate, calmer look so adult screens are never mistaken for child screens.
+  if (path === "adult") {
+    return (
+      <main className={styles.adult}>
+        <h1>For the grown-up</h1>
+        <p>Account setup and consent are not built yet. Nothing has been saved.</p>
+        <button type="button" onClick={() => setPath(null)}>
+          Back
+        </button>
+      </main>
+    );
   }
 
   return (
@@ -80,21 +117,44 @@ export function WelcomeScreen() {
           )}
           {captions && (
             <p className={styles.caption} aria-live="polite">
-              {LINES[scene]}
+              {line}
             </p>
           )}
           <div className={styles.actions}>
             {sound && (
-              <button type="button" onClick={() => speak(LINES[scene])}>
+              <button type="button" onClick={() => speak(line)}>
                 Hear it again
               </button>
             )}
-            {scene < LINES.length - 1 && (
-              <button type="button" onClick={() => show(scene + 1)}>
-                Next
-              </button>
+            {scene < GUARDIAN && (
+              <>
+                <button type="button" onClick={() => show(scene + 1)}>
+                  Next
+                </button>
+                {/* Skip stops at the guardian check, never past it. */}
+                <button type="button" onClick={() => show(GUARDIAN)}>
+                  Skip story
+                </button>
+              </>
             )}
-            <Link href="/worlds">Skip to the worlds</Link>
+            {scene === GUARDIAN && path === null && (
+              <>
+                <button type="button" onClick={chooseAdult}>
+                  👪 Yes! I&apos;m with my parent or guardian
+                </button>
+                <button type="button" onClick={choosePreview}>
+                  👀 Not right now
+                </button>
+              </>
+            )}
+            {path === "preview" && (
+              <>
+                <Link href="/worlds">Look around</Link>
+                <button type="button" onClick={leavePreview}>
+                  Leave
+                </button>
+              </>
+            )}
           </div>
         </>
       ) : (

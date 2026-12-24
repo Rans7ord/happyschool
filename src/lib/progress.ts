@@ -58,3 +58,16 @@ export async function countStars() {
   if (error) throw new Error(error.message);
   return count ?? 0;
 }
+
+// The playing child's companion, or null if there is none yet.
+export async function playingLook() {
+  const childId = sessionStorage.getItem(KEY);
+  if (!childId) return null;
+  const { data, error } = await getSupabase()
+    .from("children")
+    .select("character_config")
+    .eq("id", childId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return data?.character_config?.bodyColor ? data.character_config : null;
+}

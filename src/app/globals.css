@@ -157,3 +157,71 @@ button:disabled {
   font: 800 1.5rem var(--font-heading);
   color: var(--color-accent);
 }
+
+/* SC-10: a layered map with a winding path between the worlds. */
+.map {
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 30% at 20% 100%, #2f7d4f 60%, transparent 61%),
+    radial-gradient(120% 35% at 85% 100%, #3f9a63 60%, transparent 61%),
+    linear-gradient(#2b1d63, #7a5bb5);
+  text-align: center;
+}
+
+.map-guide {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.map-guide svg {
+  width: 9rem;
+  height: 9rem;
+}
+
+.map .world-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 30rem;
+  margin: 1rem auto;
+  padding: 0;
+  list-style: none;
+}
+
+.map .world-card {
+  position: relative;
+  width: 65%;
+}
+
+.map .world-card:nth-child(odd) { align-self: flex-start; }
+.map .world-card:nth-child(even) { align-self: flex-end; }
+
+.map .world-card + .world-card::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 2.5rem;
+  border-left: 0.5rem dotted #fff3d6;
+}
+
+.map .world-card:first-child {
+  box-shadow: 0 0 0 0.4rem #fff3d6, 0 0 2rem 0.8rem var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blink {
+    animation: blink 4s infinite;
+  }
+
+  .map-guide svg {
+    animation: meet-hop 1s ease-in-out 3;
+  }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}

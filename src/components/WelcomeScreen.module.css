@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem;
   text-align: center;
   color: #fff8e7;
   background: #4a90f0;
@@ -97,9 +97,10 @@
   padding: 0.75rem 1rem;
   border-radius: 1rem;
   background: rgb(36 26 82 / 88%);
-  max-width: 24ch;
+  max-width: min(90vw, 34ch);
   margin: 0 0 auto;
-  font-size: 1.5rem;
+  font-size: clamp(1.05rem, 4.2vw, 1.5rem);
+  line-height: 1.35;
 }
 
 .fireflies span {
@@ -125,29 +126,10 @@
   to { translate: calc(100vw + 6rem); }
 }
 
-.worlds {
+.small {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0 1rem;
-  list-style: none;
-}
-
-.worlds li {
-  display: flex;
-  flex-direction: column;
-  padding: 0.75rem 1rem;
-  border: 2px solid #ffd166;
-  border-radius: 1rem;
-  background: #241a52;
-  animation: appear 0.8s ease-out both;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(1rem); }
+  display: block;
+  width: 4.5rem;
 }
 
 @keyframes pulse {

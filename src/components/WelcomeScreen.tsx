@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { worlds } from "@/data/worlds";
 import { Forest } from "./Forest";
+import { WorldMap } from "./WorldMap";
 import { Ananse } from "./Ananse";
 import styles from "./WelcomeScreen.module.css";
 import { clearPlayingChild } from "@/lib/progress";
@@ -96,19 +96,10 @@ export function WelcomeScreen() {
       {scene !== null ? (
         <>
           <div className={styles.drop}>
-            <Ananse className={styles.ananse} />
+            <Ananse className={scene === REVEAL ? styles.small : styles.ananse} />
           </div>
           {scene === 1 && <span className={styles.bird} aria-hidden="true">🐦</span>}
-          {scene === REVEAL && (
-            <ul className={styles.worlds}>
-              {worlds.map((world, i) => (
-                <li key={world.id} style={{ animationDelay: `${i * 0.5}s` }}>
-                  {world.name}
-                  <small>Later</small>
-                </li>
-              ))}
-            </ul>
-          )}
+          {scene === REVEAL && <WorldMap />}
           {captions && (
             <p className={styles.caption} aria-live="polite">
               {line}

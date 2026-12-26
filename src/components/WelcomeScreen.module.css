@@ -135,11 +135,11 @@
 .scene.reveal {
   display: grid;
   height: 100dvh;
-  grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr) auto;
+  grid-template: auto minmax(0, 1fr) auto auto / auto minmax(0, 1fr);
   grid-template-areas:
     "toggles toggles"
     "map map"
-    "caption ananse"
+    "ananse caption"
     "actions actions";
   align-items: end;
   padding: 0.5rem;
@@ -164,7 +164,18 @@
 }
 
 .corner .small {
-  width: clamp(9rem, 24vh, 13rem);
+  width: clamp(9rem, 50vw, min(20rem, 38vh));
+}
+
+/* Wide screens have room to stack the buttons beside Ananse. */
+@media (min-width: 48rem) {
+  .scene.reveal {
+    grid-template-areas:
+      "toggles toggles"
+      "map map"
+      "ananse caption"
+      "ananse actions";
+  }
 }
 
 @keyframes fade {
@@ -172,7 +183,7 @@
 }
 
 @keyframes peek {
-  from { opacity: 0; transform: translateX(100%); }
+  from { opacity: 0; transform: translateX(-100%); }
 }
 
 @keyframes pulse {

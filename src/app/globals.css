@@ -245,6 +245,63 @@ button:disabled {
   object-fit: contain;
 }
 
+/* Parent pages: a soft forest behind a neat card, with Ananse on the left. */
+main.adult {
+  position: relative;
+  width: min(100% - 2rem, 34rem);
+  min-height: 0;
+  margin: 1rem auto 2rem;
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 1rem 3rem rgb(20 40 60 / 30%);
+}
+
+body:has(main.adult)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(/forest/far.webp) 70% 100% / cover, #9fd8e8;
+}
+
+body:has(main.adult) {
+  background: transparent;
+}
+
 .parent-ananse {
-  width: 110px;
+  display: block;
+  width: 8rem;
+  margin: 0 auto;
+}
+
+.adult input:not([type="checkbox"]),
+.adult select {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid #b8c2cc;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.adult section section,
+.adult section h2 ~ ul {
+  text-align: left;
+}
+
+@media (min-width: 62rem) {
+  main.adult {
+    margin: 3rem 8vw 3rem auto;
+  }
+
+  .parent-ananse {
+    position: fixed;
+    left: 6vw;
+    bottom: 2rem;
+    width: min(24rem, 32vw);
+    margin: 0;
+  }
 }

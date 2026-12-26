@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
+import { Ananse } from "./Ananse";
 
 type Answer = { question_index: number; is_correct: boolean; created_at: string };
 type Attempt = { started_at: string; completed_at: string | null; answer_events: Answer[] };
@@ -48,6 +49,7 @@ export function ParentProgress() {
 
   return (
     <main className="adult">
+      <Ananse className="parent-ananse" />
       <h1>Progress</h1>
       <p role="status">{message}</p>
       {children?.length === 0 && <p>No child profiles yet.</p>}

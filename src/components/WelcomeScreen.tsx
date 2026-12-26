@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { worlds } from "@/data/worlds";
+import { Forest } from "./Forest";
 import { Ananse } from "./Ananse";
 import styles from "./WelcomeScreen.module.css";
 import { clearPlayingChild } from "@/lib/progress";
@@ -76,6 +77,7 @@ export function WelcomeScreen() {
 
   return (
     <main className={styles.scene}>
+      <Forest />
       <div className={styles.fireflies} aria-hidden="true">
         {Array.from({ length: 12 }, (_, i) => (
           <span key={i} style={{ left: `${(i * 37) % 97}%`, top: `${(i * 23) % 70}%`, animationDelay: `${i * 0.4}s` }} />

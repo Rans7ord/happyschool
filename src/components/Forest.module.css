@@ -1,0 +1,50 @@
+.forest {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.forest div {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 100%;
+}
+
+/* On narrow screens, keep the big tree in view. */
+.forest .far {
+  background-position: 88% 100%;
+}
+
+.forest .trees {
+  inset: 0 -2%;
+  background-position: 12% 100%;
+  transform-origin: bottom center;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.forest .bushes {
+  inset: 0 -3%;
+  transform-origin: bottom center;
+  animation: sway 3.5s ease-in-out infinite alternate;
+}
+
+.forest .clouds {
+  right: -12%;
+  animation: drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from { transform: skewX(-0.8deg); }
+  to { transform: skewX(0.8deg); }
+}
+
+@keyframes drift {
+  to { transform: translateX(-10%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forest div {
+    animation: none;
+  }
+}

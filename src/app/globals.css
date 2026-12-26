@@ -305,3 +305,45 @@ body:has(main.adult) {
     margin: 0;
   }
 }
+
+/* The worlds page: the island map fills the screen, the guides stand bottom left. */
+.worlds-page {
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 34rem;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template-areas: "head" "map" "guide";
+  padding: 0.75rem;
+  background: radial-gradient(circle at 50% 30%, #e4f8ff, #6cc4f5 55%, #2668b8);
+  color: #241a52;
+  text-align: center;
+}
+
+.worlds-page header { grid-area: head; }
+.worlds-page .map-guide { grid-area: guide; }
+
+.worlds-page .home { position: absolute; top: 0.75rem; left: 0.75rem; }
+
+.worlds-page h1,
+.worlds-page .stars {
+  margin: 0;
+  color: #241a52;
+}
+
+.worlds-page span {
+  color: #fff8e7;
+}
+
+.worlds-page .map-guide {
+  justify-content: flex-start;
+}
+
+.worlds-page .map-guide > * {
+  width: clamp(7rem, 24vh, 14rem);
+  height: clamp(7rem, 24vh, 14rem);
+}
+
+@media (max-width: 30rem) {
+  .worlds-page header { padding-block: 1.5rem 2rem; }
+}

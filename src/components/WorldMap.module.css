@@ -94,3 +94,31 @@
     animation: none;
   }
 }
+
+.map small {
+  display: block;
+  color: #ffe28a;
+  text-align: center;
+}
+
+.ready {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ready img {
+  filter: drop-shadow(0 0 0.6rem #fff3a0) drop-shadow(0 0 1.4rem #ffd166);
+}
+
+.ready:hover img,
+.ready:focus-visible img {
+  scale: 1.08;
+}
+
+.ready:focus-visible {
+  outline: 4px solid #241a52;
+  border-radius: 1rem;
+}

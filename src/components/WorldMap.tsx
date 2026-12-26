@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { worlds } from "@/data/worlds";
 import styles from "./WorldMap.module.css";
 
-export function WorldMap() {
+// With play, the ready world can be opened and the others say "Soon".
+export function WorldMap({ play = false }: { play?: boolean }) {
   return (
     <div className={styles.map}>
       {/* The glowing path that joins the islands, one for each layout. */}
@@ -11,12 +13,29 @@ export function WorldMap() {
         <path className={styles.wide} d="M12 30 L31 70 L50 30 L69 70 L88 30" />
       </svg>
       <ul>
-        {worlds.map((world, i) => (
-          <li key={world.id} style={{ animationDelay: `${i * 0.5}s` }}>
-            <Image src={`/worlds/${world.id}.webp`} alt="" width={320} height={300} loading="eager" />
-            <span>{world.name}</span>
-          </li>
-        ))}
+        {worlds.map((world, i) => {
+          const ready = world.id === "number-kingdom";
+          const island = (
+            <>
+              <Image src={`/worlds/${world.id}.webp`} alt="" width={320} height={300} loading="eager" />
+              <span>
+                {world.name}
+                {play && <small>{ready ? "▶ Play" : "Soon"}</small>}
+              </span>
+            </>
+          );
+          return (
+            <li key={world.id} style={{ animationDelay: `${i * 0.5}s` }}>
+              {play && ready ? (
+                <Link className={styles.ready} href="/counting">
+                  {island}
+                </Link>
+              ) : (
+                island
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

@@ -174,7 +174,7 @@ button:disabled {
   align-items: flex-end;
 }
 
-.map-guide svg {
+.map-guide > * {
   width: 9rem;
   height: 9rem;
 }
@@ -216,7 +216,7 @@ button:disabled {
     animation: blink 4s infinite;
   }
 
-  .map-guide svg {
+  .map-guide > * {
     animation: meet-hop 1s ease-in-out 3;
   }
 }
@@ -224,4 +224,27 @@ button:disabled {
 @keyframes blink {
   0%, 94%, 100% { transform: scaleY(1); }
   97% { transform: scaleY(0.1); }
+}
+
+/* Ananse: the pose frames are stacked on top of each other. */
+.ananse {
+  position: relative;
+  display: inline-block;
+  aspect-ratio: 460 / 480;
+}
+
+:where(.ananse) {
+  width: 200px;
+}
+
+.ananse img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.parent-ananse {
+  width: 110px;
 }

@@ -151,6 +151,7 @@ export function WelcomeScreen() {
         </>
       ) : (
         <div className={styles.intro}>
+          <Ananse className={styles.ananse} />
           <h1>HappySchool</h1>
           <button type="button" className={styles.start} onClick={() => show(0)}>
             Start

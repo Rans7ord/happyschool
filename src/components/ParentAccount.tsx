@@ -1,5 +1,6 @@
 "use client";
 
+import { Ananse } from "./Ananse";
 import type { Session } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -77,6 +78,7 @@ export function ParentAccount() {
   if (session) {
     return (
       <main className="adult">
+        <Ananse className="parent-ananse" />
         <h1>For parents</h1>
         <p>Signed in as {session.user.email}</p>
         <p role="status">{profile}</p>
@@ -94,6 +96,7 @@ export function ParentAccount() {
 
   return (
     <main className="adult">
+      <Ananse className="parent-ananse" />
       <h1>For parents</h1>
       <p>Testing only. Use your own details.</p>
       <form onSubmit={submit}>

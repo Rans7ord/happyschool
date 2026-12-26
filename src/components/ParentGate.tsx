@@ -1,5 +1,6 @@
 "use client";
 
+import { Ananse } from "./Ananse";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { clearPlayingChild } from "@/lib/progress";
@@ -49,6 +50,7 @@ export function ParentGate({ children }: { children: React.ReactNode }) {
 
   return (
     <main className="adult">
+      <Ananse className="parent-ananse" />
       <h1>Grown-ups only</h1>
       {email !== null && (
         <form onSubmit={unlock}>

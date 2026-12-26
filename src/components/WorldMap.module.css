@@ -1,11 +1,9 @@
 .map {
+  grid-area: map;
   position: relative;
-  width: min(96%, 40rem, 39dvh);
-  aspect-ratio: 1;
-  border-radius: 2rem;
-  background: radial-gradient(circle at 50% 20%, #dff6ff, #6cc4f5 55%, #2f7fd0);
-  border: 4px solid #fff8e7;
-  animation: zoom 1.2s ease-out both;
+  align-self: stretch;
+  justify-self: stretch;
+  container-type: size;
 }
 
 .map svg {
@@ -18,11 +16,15 @@
 .map path {
   fill: none;
   stroke: #ffe28a;
-  stroke-width: 6px;
+  stroke-width: 7px;
   stroke-linecap: round;
-  stroke-dasharray: 2 12;
+  stroke-dasharray: 2 14;
   vector-effect: non-scaling-stroke;
   filter: drop-shadow(0 0 4px #ffd166);
+}
+
+.map .wide {
+  display: none;
 }
 
 .map ul {
@@ -31,23 +33,24 @@
   list-style: none;
 }
 
+/* Upright screens: two, one, two. */
 .map li {
   position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 34%;
+  width: min(44cqw, 31cqh);
   translate: -50% -50%;
   animation:
     pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both,
     bob 4s ease-in-out 3s infinite alternate;
 }
 
-.map li:nth-child(1) { left: 20%; top: 19%; }
-.map li:nth-child(2) { left: 80%; top: 20%; }
-.map li:nth-child(3) { left: 50%; top: 51%; width: 29%; }
-.map li:nth-child(4) { left: 20%; top: 80%; }
-.map li:nth-child(5) { left: 80%; top: 80%; }
+.map li:nth-child(1) { left: 25%; top: 18%; }
+.map li:nth-child(2) { left: 75%; top: 18%; }
+.map li:nth-child(3) { left: 50%; top: 50%; }
+.map li:nth-child(4) { left: 25%; top: 82%; }
+.map li:nth-child(5) { left: 75%; top: 82%; }
 
 .map img {
   width: 100%;
@@ -56,17 +59,26 @@
 
 .map span {
   margin-top: -0.5rem;
-  padding: 0.2rem 0.5rem;
+  padding: 0.2rem 0.6rem;
   border: 2px solid #ffd166;
   border-radius: 0.6rem;
   background: #6b3f1f;
-  font-size: clamp(0.65rem, 2.6vw, 0.95rem);
+  font-size: clamp(0.7rem, 2.4cqmin, 1.1rem);
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
-@keyframes zoom {
-  from { opacity: 0; transform: scale(1.4); }
+/* Wide screens: a zigzag trail from left to right. */
+@container (min-aspect-ratio: 5/4) {
+  .map .tall { display: none; }
+  .map .wide { display: inline; }
+  .map li { width: min(23cqw, 52cqh); }
+  .map li:nth-child(1) { left: 12%; top: 30%; }
+  .map li:nth-child(2) { left: 31%; top: 70%; }
+  .map li:nth-child(3) { left: 50%; top: 30%; }
+  .map li:nth-child(4) { left: 69%; top: 70%; }
+  .map li:nth-child(5) { left: 88%; top: 30%; }
 }
 
 @keyframes pop {
@@ -78,7 +90,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .map,
   .map li {
     animation: none;
   }

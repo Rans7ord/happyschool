@@ -76,8 +76,10 @@ export function WelcomeScreen() {
   const line = path === "preview" ? PREVIEW_LINE : scene === null ? "" : LINES[scene];
 
   return (
-    <main className={styles.scene}>
+    <main className={scene === REVEAL ? `${styles.scene} ${styles.reveal}` : styles.scene}>
       <Forest />
+      {/* The sea and sky fade in over the forest. */}
+      {scene === REVEAL && <div className={styles.sea} aria-hidden="true" />}
       <div className={styles.fireflies} aria-hidden="true">
         {Array.from({ length: 12 }, (_, i) => (
           <span key={i} style={{ left: `${(i * 37) % 97}%`, top: `${(i * 23) % 70}%`, animationDelay: `${i * 0.4}s` }} />
@@ -95,7 +97,7 @@ export function WelcomeScreen() {
 
       {scene !== null ? (
         <>
-          <div className={styles.drop}>
+          <div className={scene === REVEAL ? styles.corner : styles.drop}>
             <Ananse className={scene === REVEAL ? styles.small : styles.ananse} />
           </div>
           {scene === 1 && <span className={styles.bird} aria-hidden="true">🐦</span>}
